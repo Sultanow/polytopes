@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import SiteHeader from './SiteHeader.jsx';
 import SiteFooter from './SiteFooter.jsx';
 import { projects } from './projects.js';
@@ -89,7 +90,32 @@ function HeroOrbits() {
   );
 }
 
+// The page is rendered by JavaScript, so the browser's own jump to "/#projects" or "/#about"
+// (coming from another page) happens before the section exists. Jump there once it is rendered
+// and again when fonts and images have settled, unless the reader has started scrolling.
+function useScrollToHash() {
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return undefined;
+    let userScrolled = false;
+    const stop = () => { userScrolled = true; };
+    const jump = () => { if (!userScrolled) document.getElementById(id)?.scrollIntoView({ block: 'start' }); };
+    const events = ['wheel', 'touchstart', 'keydown'];
+    jump();
+    events.forEach((e) => window.addEventListener(e, stop, { passive: true }));
+    document.fonts?.ready.then(jump);
+    if (document.readyState !== 'complete') window.addEventListener('load', jump, { once: true });
+    else requestAnimationFrame(jump);
+    return () => {
+      userScrolled = true;
+      events.forEach((e) => window.removeEventListener(e, stop));
+      window.removeEventListener('load', jump);
+    };
+  }, []);
+}
+
 export default function MathematicsHome() {
+  useScrollToHash();
   return (
     <div className="math-root">
       <SiteHeader links={homeNavLinks} />
