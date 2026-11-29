@@ -1,4 +1,5 @@
 import SiteHeader from './SiteHeader.jsx';
+import HomeFooter from './HomeFooter.jsx';
 import './mathematics-home.css';
 
 // Imported (not in public/) so Vite emits them under /assets/ with hashed names:
@@ -16,12 +17,11 @@ import heroIcosahedron from './assets/home/hero-icosahedron.svg';
 import heroMesh from './assets/home/hero-mesh.svg';
 
 const atlas = 'https://polytopes.mathematics.art';
-const year = new Date().getFullYear();
 
 const navLinks = [
   { key: 'polytopes', label: 'Polytopes', href: atlas },
-  { key: 'projects', label: 'Projects', href: '#projects' },
-  { key: 'about', label: 'About', href: '#about' },
+  { key: 'projects', label: 'Projects', href: '/#projects' },
+  { key: 'about', label: 'About', href: '/#about' },
 ];
 
 const people = [
@@ -174,7 +174,7 @@ export default function MathematicsHome() {
         </section>
       </main>
 
-      <footer className="math-footer math-container"><span>© {year} mathematics.art</span><span>Research · Geometry · Visualisation</span><a href="https://github.com/Sultanow/polytopes" target="_blank" rel="noreferrer">GitHub ↗</a></footer>
+      <HomeFooter />
     </div>
   );
 }

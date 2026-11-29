@@ -1,0 +1,52 @@
+/* Impressum / legal notice – same dark canvas, header and footer as the start page. */
+.imp-root main{position:relative;overflow:hidden}
+.imp-hero{position:relative;padding-block:clamp(64px,7vw,104px) 36px}
+.imp-orbits{position:absolute;z-index:0;top:-1px;right:max(-120px,-8vw);width:min(560px,50vw);height:auto;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 45%,transparent 82%);mask-image:linear-gradient(180deg,#000 45%,transparent 82%)}
+.imp-hero>*:not(.imp-orbits){position:relative;z-index:1}
+.imp-title{font-family:'Mathematics Art Display',var(--math-display);font-weight:300;letter-spacing:.02em;font-size:clamp(46px,5vw,72px);line-height:1.02;margin:0 0 0 -.05em;color:var(--math-paper)}
+.imp-lead{margin:16px 0 0;font-size:16px;color:#cfcbc3}
+.imp-label{font-size:10px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase;color:#7febfa;margin:0 0 14px}
+
+/* provider card */
+.imp-provider{position:relative;z-index:1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center;border:1px solid var(--math-line);border-radius:18px;padding:clamp(24px,3.4vw,44px);background:radial-gradient(90% 120% at 12% 50%,rgba(51,215,240,.06),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.012))}
+.imp-provider h2{font-family:var(--math-display);font-weight:500;font-size:clamp(28px,2.6vw,36px);letter-spacing:-.01em;margin:0 0 14px}
+.imp-provider address{font-style:normal;font-size:17px;line-height:1.65;color:#ebe8e1}
+.imp-contact{display:flex;flex-wrap:wrap;gap:10px 44px;margin:22px 0 0;padding-top:20px;border-top:1px solid var(--math-line-soft)}
+.imp-contact div{min-width:0}
+.imp-contact dt{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#a9a59d;margin-bottom:6px}
+.imp-contact dd{margin:0;font-size:17px}
+.imp-contact a,.imp-notes a{color:var(--math-ice)!important;text-decoration:underline;text-decoration-color:rgba(159,243,255,.35);text-underline-offset:4px;transition:text-decoration-color .2s}
+.imp-contact a:hover,.imp-notes a:hover{text-decoration-color:currentColor}
+
+/* round portraits with a thin orbit ring */
+.imp-portrait{position:relative;margin:0;border-radius:50%;aspect-ratio:1/1;overflow:hidden;border:1px solid rgba(255,255,255,.18);background:radial-gradient(circle at 50% 35%,rgba(51,215,240,.08),rgba(255,255,255,.015) 45%,transparent 64%),#1a1a1a;box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.imp-portrait::after{content:'';position:absolute;inset:-1px;border-radius:50%;border:1px solid transparent;background:conic-gradient(from 200deg,rgba(51,215,240,0),rgba(51,215,240,.75) 18%,rgba(51,215,240,0) 40%) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+.imp-portrait img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;transform:scale(1.3);transform-origin:50% 45%}
+.imp-portrait--lg{width:clamp(150px,17vw,220px)}
+.imp-portrait--sm{width:112px;flex:none}
+
+/* collaborators */
+.imp-team{position:relative;z-index:1;padding-top:54px}
+.imp-team-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.imp-person{display:flex;align-items:center;gap:26px;border:1px solid var(--math-line);border-radius:18px;padding:22px 26px;background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,.01))}
+.imp-person h3{font-family:var(--math-display);font-weight:500;font-size:22px;letter-spacing:-.01em;margin:0 0 8px}
+.imp-person p{margin:0;font-size:15px;line-height:1.6;color:#d9d5cd}
+
+/* notes */
+.imp-notes{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 44px;padding-block:60px 90px;margin-top:54px;border-top:1px solid var(--math-line)}
+.imp-notes h3{font-family:var(--math-display);font-weight:500;font-size:17px;letter-spacing:0;margin:0 0 10px;color:var(--math-paper)}
+.imp-notes p{margin:0;font-size:14px;line-height:1.75;color:#cfcbc3}
+
+
+@media(max-width:900px){
+  .imp-notes{grid-template-columns:1fr;gap:28px}
+  .imp-team-grid{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+  .imp-provider{grid-template-columns:1fr;justify-items:start}
+  .imp-portrait--lg{width:150px}
+  .imp-orbits{width:92vw;right:-34vw;opacity:.7}
+  .imp-person{padding:18px;gap:18px}
+  .imp-portrait--sm{width:88px}
+  .imp-contact{gap:16px 32px}
+}

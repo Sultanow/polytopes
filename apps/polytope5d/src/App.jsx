@@ -104,7 +104,7 @@ export default function App({ embedded = false }) {
         </section>
         <CatalogueSearch />
       </main>
-      {!embedded && <footer className="site-footer"><span>© {new Date().getFullYear()} mathematics.art · Polytope5D</span><a href={articleUrl} target="_blank" rel="noreferrer">Research paper ↗</a></footer>}
+      {!embedded && <footer className="site-footer"><span>© {new Date().getFullYear()} mathematics.art · Polytope5D</span><span className="site-footer-links"><a href={articleUrl} target="_blank" rel="noreferrer">Research paper ↗</a> · <a href="https://mathematics.art/legal-notice">Legal Notice</a></span></footer>}
     </div>
   );
 }
