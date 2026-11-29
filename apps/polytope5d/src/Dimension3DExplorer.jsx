@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import Polytope3DCanvas from './Polytope3DCanvas.jsx';
+import PolytopeDualView from './PolytopeDualView.jsx';
 import './catalog3d.css';
 
 const BASE='/api/3d';
@@ -81,10 +81,9 @@ export default function Dimension3DExplorer() {
         </form>
       </div>
       {selected ? <>
-        <div className="cat3d-dual-grid">
-          <Polytope3DCanvas key={`p-${selected.catalogue_id}`} title="Δ · Primal polytope" vertices={selected.vertices} edges={selected.edges} facets={selected.facets}/>
-          <Polytope3DCanvas key={`d-${selected.catalogue_id}`} title="Δ* · Polar dual" vertices={selected.dual_vertices} edges={selected.dual_edges} facets={selected.dual_facets}/>
-        </div>
+        <PolytopeDualView key={selected.catalogue_id} dimension={3}
+          primal={{vertices:selected.vertices,edges:selected.edges,facets:selected.facets}}
+          dual={selected.dual_vertices?.length ? {vertices:selected.dual_vertices,edges:selected.dual_edges,facets:selected.dual_facets} : null}/>
         <div className="cat3d-fvector">f-vector Δ: ({selected.vertex_count}, {selected.edge_count}, {selected.facet_count}) <span>·</span> f-vector Δ*: ({selected.dual_vertex_count}, {selected.dual_edge_count}, {selected.dual_facet_count})</div>
         <details className="cat3d-coordinates"><summary>Exact lattice coordinates, facets, and normals (JSON)</summary><pre>{JSON.stringify(selected,null,2)}</pre></details>
       </> : <p className="cat3d-muted">Choose a class above to display its actual 3D lattice geometry and polar dual.</p>}

@@ -18,6 +18,11 @@ test('nontrivial reflexive weight system has integral polar normals', () => {
   equal(r.ok,true); equal(r.sum, 8); equal(r.facetNormals[4][3], 3); equal(r.facetNormals[5][4], 3);
   const geometry = toProjectionGeometry(r);
   equal(geometry.vertices.length,6); equal(geometry.edges.length,15);
+  equal(geometry.facets.length,6); ok(geometry.facets.every(f => f.length === 5));
+  // every facet is exactly {v : <n, v> = -1} for one of the stored polar normals n
+  const onHyperplane = n => r.latticeVertices.flatMap((v, i) => (n.reduce((s, x, k) => s + x * v[k], 0) === -1 ? [i] : []));
+  const polarFacets = r.facetNormals.map(n => onHyperplane(n).join(',')).sort();
+  deepStrictEqual(geometry.facets.map(f => f.join(',')).sort(), polarFacets);
 });
 
 test('non-reflexive weight system is rejected exactly', () => {

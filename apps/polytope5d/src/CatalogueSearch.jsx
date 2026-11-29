@@ -1,19 +1,17 @@
 import { useEffect, useMemo, useState } from 'react';
-import HypercubeCanvas from './HypercubeCanvas.jsx';
-import DualPolytopeView from './DualPolytopeView.jsx';
+import PolytopeCanvas from './PolytopeCanvas.jsx';
+import PolytopeDualView from './PolytopeDualView.jsx';
 
 // Relative URL works on both polytope5d.mathematics.art/ and mathematics.art/polytope5d/.
 function api(path) { return new URL(`./api/${path}`, document.baseURI).toString(); }
 
 function geometryFromRecord(record) {
   if (!Array.isArray(record?.vertices_5d) || record.vertices_5d.length === 0) return null;
-  const points = record.vertices_5d;
-  const centroid = Array.from({ length: 5 }, (_, i) => points.reduce((sum, v) => sum + v[i], 0) / points.length);
-  const extent = Math.max(1, ...points.flatMap(p => p.map((v, i) => Math.abs(v - centroid[i]))));
   return {
-    vertices: points.map(v => v.map((x, i) => (x - centroid[i]) * 1.2 / extent)),
-    // Never fabricate the 1-skeleton: show only points when the catalogue has no edges.
+    vertices: record.vertices_5d,
+    // Never fabricate the 1-skeleton or facets: show only what the record stores.
     edges: Array.isArray(record.edges) ? record.edges : [],
+    facets: Array.isArray(record.facets) ? record.facets : [],
   };
 }
 
@@ -125,7 +123,7 @@ export default function CatalogueSearch() {
             <span>Reflexive <b>{selected.reflexive ? 'Yes' : 'No'}</b></span><span>Frequency <b>{selected.frequency ?? '—'}</b></span>
           </div>
           {geometry && !selected.dual_available ? <div className="catalogue-preview">
-            <HypercubeCanvas playing geometry={geometry}/>
+            <PolytopeCanvas playing {...geometry} label={`5D polytope ${selected.id}`}/>
             <span>{selected.edges ? `Exact stored graph: ${selected.edges.length} edges` : 'Only stored vertices; no edge graph provided'}</span>
           </div> : selected.dual_available
             ? <p>Exact polar geometry is available below in the side-by-side Dual View.</p>
@@ -134,7 +132,10 @@ export default function CatalogueSearch() {
         </>}
       </div>
     </div>
-    {selected?.dual_available && <DualPolytopeView key={selected.id} record={selected} />}
+    {selected?.dual_available && <PolytopeDualView key={selected.id} dimension={5} kicker="03 / EXACT POLAR DUALITY"
+      primal={{ vertices: selected.vertices_5d, edges: selected.edges ?? [], facets: selected.facets ?? [] }}
+      dual={{ vertices: selected.dual_vertices_5d, edges: selected.dual_edges ?? [], facets: selected.dual_facets ?? [] }}
+      footnote="Linked rotation synchronises the 3D camera and the 5D orientation." />}
     <p className="search-scope">This is a staging search index, <strong>not</strong> the published catalogue. Records from an actual catalogue subset must retain their source, stable ID, and exact coordinates where available. Similar metadata does not establish GL(5,ℤ)-equivalence.</p>
   </section>;
 }

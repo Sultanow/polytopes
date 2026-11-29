@@ -52,13 +52,13 @@ export function findReflexiveSimplices(maxWeight = 8, limit = 12) {
   return results;
 }
 
+/** Exact lattice geometry for the shared viewer (which centres and scales for display itself). */
 export function toProjectionGeometry(record) {
   if (!record?.ok) throw new Error('A reflexive simplex record is required.');
-  const v = record.latticeVertices;
-  const center = Array.from({ length: 5 }, (_, j) => v.reduce((acc, p) => acc + p[j], 0) / v.length);
-  const scale = Math.max(1, ...v.flatMap(p => p.map((x, j) => Math.abs(x - center[j]))));
-  const vertices = v.map(p => p.map((x, j) => 1.2 * (x - center[j]) / scale));
+  const vertices = record.latticeVertices.map(p => [...p]);
   const edges = [];
   for (let i = 0; i < 6; i++) for (let j = i + 1; j < 6; j++) edges.push([i, j]);
-  return { vertices, edges };
+  // A simplex: every facet omits exactly one vertex (facet j is opposite vertex j).
+  const facets = vertices.map((_, j) => vertices.map((__, i) => i).filter(i => i !== j));
+  return { vertices, edges, facets };
 }

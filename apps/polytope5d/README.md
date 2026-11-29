@@ -1,43 +1,37 @@
-# Polytope5D — True 5D Rotation (v0.4)
+# polytopes.mathematics.art — viewer notes
 
-**Manual upgrade** for the running `Sultanow/polytopes` project, following the v0.3 API and mouse-orbit updates.
+All polytope drawings (3D, 4D and 5D) use one component:
 
-Copy or replace ONLY these 3 files in `polytopes/apps/polytope5d/src/`:
-
-1. `src/HypercubeCanvas.jsx` — replaces the mouse rotation component
-2. `src/geometry.js` — replaces the 5D projection utilities
-3. `src/viewer5d.css` — new stylesheet
-
-No change required to `App.jsx`, `CatalogueSearch.jsx`, the backend, or Docker.
+| File | Role |
+| --- | --- |
+| `src/polytopeView.js` | Projection maths: centring, d×d orientation, perspective along the extra axes, convex hulls, facet ridges |
+| `src/PolytopeCanvas.jsx` + `src/polytope-canvas.css` | The canvas with its toolbar (rotation mode and planes, facet display, reset) |
+| `src/PolytopeDualView.jsx` | Δ and its polar dual Δ* side by side (linked rotation, normals, swap) — used on the 3D, 4D and 5D pages |
 
 ## Usage
 
-- **3D view** (default): click-drag to orbit the 3D view, just like before.
-- **True 5D**: click-drag to apply genuine orthogonal 5D rotations.
-  - Horizontal drag uses the plane chosen under **↔** (initially x1–x4).
-  - Vertical drag uses the plane chosen under **↕** (initially x2–x5).
-  - Each dropdown offers all 10 pairs of the five coordinate axes.
-- **Reset**: restores the initial 3D camera and 5D orientation.
-- Touch, stylus, and keyboard arrow keys are supported (focus the canvas first).
-- Existing Pause/Resume continues to control the background auto-rotation on the hero canvas. For precise inspections, press **Pause** first.
+- **3D view** (default): drag to orbit the camera.
+- **True 4D / True 5D**: drag to apply orthogonal rotations in R⁴ or R⁵; horizontal drags use the plane under **↔**, vertical drags the plane under **↕**.
+- **Facets**: *translucent* shows all facets as faint fills (in 3D lit faces, in 4D/5D each bounding facet as a soft volume); *one by one* highlights a single facet as a translucent solid, stepped with ‹ › or the `[` `]` keys.
+- **Reset** restores the start view. Touch, stylus and arrow keys work (focus the canvas first).
 
-The original integer coordinates are **never modified**. The displayed coordinates are transformed by an orthogonal 5×5 matrix, followed by the existing animation and a 5D→3D→2D projection. A display-space rotation does **not** mean that the lattice polytope has been changed into another lattice polytope.
+## Projection
 
-The same `HypercubeCanvas` component is shared by the hero and the catalogue preview. No new dependencies are added.
+Display only — stored lattice coordinates are never changed:
 
-## Deploy
+1. Centre at (nearly) the centre of the smallest sphere enclosing the vertices; scale that sphere to the unit sphere.
+2. Rotate with an orthogonal d×d matrix (accumulated Givens rotations).
+3. For d > 3, perspective along x_d, …, x₄, rescaled so that the unit ball maps onto the unit ball.
+4. Orbit camera and a mild 3D perspective.
+
+The circle in every viewer is the outline of the enclosing sphere, so the drawing always stays inside it.
+
+Facets are only drawn where they are known exactly: from the 3D catalogue, from the 5D records, or certified in the browser worker for 4D (`src/polytope4dEdges.mjs`).
+
+## Tests and deploy
 
 ```powershell
 cd apps/polytope5d
+npm test
 .\deploy.ps1
 ```
-
-If you want to run the optional math tests, also copy `tests/rotation5d.test.mjs` to your project:
-
-```powershell
-node --test tests/rotation5d.test.mjs
-```
-
-## Scope / validation
-
-Validated here: the 10 plane choices, 5D Givens-rotation arithmetic, orthogonality, conservation of dot products, immutable source coordinates, 32/80 tesseract counts, and JSX syntax using TypeScript transpilation. The full React/Docker build and browser pointer interactions still need to be checked on your deployed application.

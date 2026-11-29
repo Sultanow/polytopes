@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import HypercubeCanvas from './HypercubeCanvas.jsx';
+import PolytopeCanvas from './PolytopeCanvas.jsx';
+import { hypercube5D } from './polytopeView.js';
 import CatalogueSearch from './CatalogueSearch.jsx';
 import './catalogue.css';
 import { findReflexiveSimplices, inspectSimplexWeights, toProjectionGeometry } from './simplexSearch.js';
@@ -15,7 +16,7 @@ export default function App({ embedded = false }) {
   const [selected, setSelected] = useState(null);
   const [manualWeights, setManualWeights] = useState('1, 1, 1, 2, 2');
   const [message, setMessage] = useState('The divisibility criterion is checked using integer arithmetic.');
-  const geometry = useMemo(() => selected ? toProjectionGeometry(selected) : null, [selected]);
+  const geometry = useMemo(() => selected ? toProjectionGeometry(selected) : hypercube5D, [selected]);
 
   const runSearch = () => {
     const found = findReflexiveSimplices(maxWeight, MAX_RESULTS);
@@ -61,7 +62,7 @@ export default function App({ embedded = false }) {
           </div>
           <div className="visualization-panel">
             <div className="panel-top"><span>{viewMode === 'geometry' ? 'LIVE 5D → 2D PROJECTION' : 'GEOMETRIC CONCEPT ART'}</span><div className="visual-tabs"><button className={viewMode === 'geometry' ? 'is-active' : ''} onClick={() => setViewMode('geometry')} type="button">Geometry</button><button className={viewMode === 'art' ? 'is-active' : ''} onClick={() => setViewMode('art')} type="button">Artwork</button></div></div>
-            {viewMode === 'geometry' ? <HypercubeCanvas playing={playing} geometry={geometry} /> : <img className="hero-art-image" src="./hero-polytope.png" alt="Artistic concept illustration of multidimensional geometry (not a mathematically verified 5D polytope)" />}
+            {viewMode === 'geometry' ? <PolytopeCanvas className="pv--hero" playing={playing} {...geometry} label={selected ? '5D reflexive lattice simplex' : '5D hypercube'} /> : <img className="hero-art-image" src="./hero-polytope.png" alt="Artistic concept illustration of multidimensional geometry (not a mathematically verified 5D polytope)" />}
             <div className="panel-caption"><span>{viewMode === 'art' ? 'Concept illustration · not an exact 5D polytope' : selected ? 'Reflexive 5D lattice simplex · 6 vertices, 15 edges' : '5D hypercube · 32 vertices, 80 edges'}</span>{viewMode === 'geometry' && <button type="button" onClick={() => setPlaying(v => !v)}>{playing ? 'Pause' : 'Resume'} rotation</button>}</div>
           </div>
         </section>

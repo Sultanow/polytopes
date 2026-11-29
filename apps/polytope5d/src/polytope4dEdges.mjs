@@ -20,7 +20,7 @@ function cofactor4(u,v,w) {
   return [0,1,2,3].map(i=>(i%2===0?1n:-1n)*det3(...exclude(i)));
 }
 const choose4 = n => n*(n-1)*(n-2)*(n-3)/24;
-const failure = reason => ({edges:[],facetCount:0,certified:false,dualAvailable:false,dualVertices:[],dualEdges:[],reason});
+const failure = reason => ({edges:[],facets:[],facetCount:0,certified:false,dualAvailable:false,dualVertices:[],dualEdges:[],dualFacets:[],reason});
 
 function edgesFromFacets(count,facetMasks) {
   const bits=Array.from({length:count},(_,i)=>1n<<BigInt(i));
@@ -75,8 +75,10 @@ export function exact4DEdges(vertices) {
   const facetArray=[...facets.values()];
   const primalGraph=edgesFromFacets(n,facetArray.map(f=>f.mask));
   if(!primalGraph.valid) return {...failure('Source does not contain a complete extreme-vertex list'),facetCount:facets.size};
+  const indices=(mask,count)=>Array.from({length:count},(_,i)=>i).filter(i=>(mask>>BigInt(i))&1n);
   const result={edges:primalGraph.edges,facetCount:facets.size,certified:true,
-                dualAvailable:false,dualVertices:[],dualEdges:[]};
+                facets:facetArray.map(f=>indices(f.mask,n)),
+                dualAvailable:false,dualVertices:[],dualEdges:[],dualFacets:[]};
   if(facetArray.some(f=>f.support!==1n)) {
     return {...result,dualReason:'Primitive facet equations are not all <u,v> ≥ −1 (not verified reflexive)'};
   }
@@ -98,6 +100,7 @@ export function exact4DEdges(vertices) {
   });
   const dualGraph=edgesFromFacets(m,dualFacetMasks);
   if(!dualGraph.valid)return {...result,dualReason:'Polar edge certification failed'};
+  // Facet i of Δ* consists of the dual vertices (= facets of Δ) that contain vertex i of Δ.
   return {...result,dualAvailable:true,dualVertices:facetArray.map(f=>f.normal.map(Number)),
-    dualEdges:dualGraph.edges};
+    dualEdges:dualGraph.edges,dualFacets:dualFacetMasks.map(mask=>indices(mask,m))};
 }

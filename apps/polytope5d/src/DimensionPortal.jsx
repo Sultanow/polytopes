@@ -3,7 +3,6 @@ import Dimension3DExplorer from './Dimension3DExplorer.jsx';
 import { useEffect } from 'react';
 import FiveDApp from './App.jsx';
 import Dimension2DExplorer from './Dimension2DExplorer.jsx';
-import NDPreview from './NDPreview.jsx';
 import MathematicsHome from './MathematicsHome.jsx';
 import Impressum from './Impressum.jsx';
 import Publications from './Publications.jsx';
@@ -12,8 +11,6 @@ import SiteFooter from './SiteFooter.jsx';
 import './portal.css';
 
 const root = 'https://polytopes.mathematics.art';
-const hugFace = 'https://huggingface.co/datasets/calabi-yau-data/polytopes-4d';
-const sage = 'https://github.com/sagemath/data-polytopes';
 const dimensions = [
   {dimension:2, count:'16', heading:'The complete polygon family', text:'Exact vertices and the inclusion graph. Explore nested chains in a common lattice.' , status:'Interactive catalogue'},
   {dimension:3, count:'4,319', heading:'A 3D classification', text:'Orbit-ready three-dimensional lattice geometry. Complete data import is next.' , status:'Viewer prototype'},
@@ -44,23 +41,6 @@ function Home() {
       <h3>{d.heading}</h3><p>{d.text}</p><span className="portal-status">{d.status}</span>
     </a>)}</div>
     <section className="portal-home-feature"><span className="portal-small-label">APPROACH</span><h2>Polytopes in context:<br/><span>families, inclusion and duality.</span></h2><p>Each polytope is shown together with its verified inclusion relations and its polar dual, so that a classification can be studied as a connected structure rather than as a list of separate records.</p></section>
-  </main>;
-}
-function ThirdFourth({dimension}) {
-  const d=dimensions.find(item=>item.dimension===dimension);
-  const is4d=dimension===4;
-  return <main className="portal-content"><div className="portal-overline">DIMENSION {String(dimension).padStart(2,'0')} / CLASSIFICATION</div>
-    <h1>{dimension}D reflexive<br/><span>polytopes.</span></h1><p className="portal-lead">The mathematical classification is complete: <strong>{d.count}</strong> equivalence classes. The interactive catalogue is being connected incrementally.</p>
-    <div className="portal-summary"><span><strong>{d.count}</strong> known classes</span><span><strong>{is4d?'4':'3'}</strong> lattice coordinates</span><span><strong>{is4d?'Parquet':'SageMath'}</strong> dataset source</span></div>
-    <section className="portal-pane portal-dimension-demo"><div><h2>Interactive projection</h2><p>{is4d?'An actual 4D reflexive simplex from the Hugging Face dataset viewer, projected into 2D.':'The 3D reflexive lattice cube as a verified illustrative example.'} This is a sample viewer, not a completed database browser.</p>
-      <NDPreview dimension={dimension}/></div>
-      <div className="portal-next-panel"><span className="portal-small-label">NEXT DATA MILESTONE</span><h3>{is4d?'Indexed 4D catalogue':'The 4,319 polytope catalogue'}</h3>
-        <p>{is4d?'Offline import of selected vertex-count Parquet shards, searchable metadata and paginated access. Avoid downloading 15.8 GB into the browser.':'Import the complete set of 4,319 reflexive 3D polytopes, index geometric metadata and calculate certified inclusion pairs.'}</p>
-        <a href={is4d?hugFace:sage} target="_blank" rel="noreferrer">View original dataset ↗</a>
-        {is4d && <p className="portal-fine">Available fields: vertices, vertex_count, facet_count, point_count, dual_point_count, h11, h12, euler_characteristic. License: CC BY-SA 4.0.</p>}
-        {!is4d && <p className="portal-fine">Before redistributing the SageMath 3D data in the public site, clarify the dataset redistribution terms with the maintainers.</p>}
-      </div></section>
-    <section className="portal-pane"><div className="portal-section-title"><h2>Inclusion families</h2><p>Planned: verified relations Δmin ⊆ Δ₁ ⊆ … ⊆ Δmax, with all polytopes aligned to a common lattice.</p></div><p className="portal-fine">Direct comparison of independent normal forms is not a valid inclusion test. For 4D, full pairwise inclusion over hundreds of millions of records would be infeasible; we will index selected families and verified relations.</p></section>
   </main>;
 }
 function Compute(){return <main className="portal-content"><div className="portal-overline">CITIZEN SCIENCE / FUTURE WORK</div><h1>Collaborative<br/><span>compute.</span></h1><p className="portal-lead">A future distributed research workflow where volunteers can contribute verified computational results to classification problems in higher dimensions.</p><section className="portal-pane"><h2>How it could work</h2><div className="portal-process"><span>01 · Assign bounded tasks</span><span>02 · Compute locally</span><span>03 · Upload compact certificates</span><span>04 · Independently verify</span></div><p className="portal-fine">This page is a concept, not an active contribution or job-distribution service. No executable code from volunteers will run on our server without validation and isolation.</p></section></main>}
