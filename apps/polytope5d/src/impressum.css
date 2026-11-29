@@ -5,7 +5,6 @@
 .imp-hero>*:not(.imp-orbits){position:relative;z-index:1}
 .imp-title{font-family:'Mathematics Art Display',var(--math-display);font-weight:300;letter-spacing:.02em;font-size:clamp(46px,5vw,72px);line-height:1.02;margin:0 0 0 -.05em;color:var(--math-paper)}
 .imp-lead{margin:16px 0 0;font-size:16px;color:#cfcbc3}
-.imp-label{font-size:10px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase;color:#7febfa;margin:0 0 14px}
 
 /* provider card */
 .imp-provider{position:relative;z-index:1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center;border:1px solid var(--math-line);border-radius:18px;padding:clamp(24px,3.4vw,44px);background:radial-gradient(90% 120% at 12% 50%,rgba(51,215,240,.06),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.012))}
@@ -26,7 +25,7 @@
 .imp-portrait--sm{width:112px;flex:none}
 
 /* collaborators */
-.imp-team{position:relative;z-index:1;padding-top:54px}
+.imp-team{position:relative;z-index:1;padding-top:20px}
 .imp-team-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .imp-person{display:flex;align-items:center;gap:26px;border:1px solid var(--math-line);border-radius:18px;padding:22px 26px;background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,.01))}
 .imp-person h3{font-family:var(--math-display);font-weight:500;font-size:22px;letter-spacing:-.01em;margin:0 0 8px}
