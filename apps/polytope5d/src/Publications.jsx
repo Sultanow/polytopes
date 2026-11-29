@@ -4,14 +4,15 @@ import { homeNavLinks } from './homeNav.js';
 import './mathematics-home.css';
 import './publications.css';
 
-// Team members are set in full colour in the author lists.
-const TEAM = new Set(['Eldar Sultanow', 'Malik Amir', 'Andreas Hatziiliou']);
+const NewformsTitle = () => (
+  <>A short note on inadmissible coefficients of weight 2 and 2<i>k</i>+1 newforms</>
+);
 
 const EllipticTitle = () => (
   <>On Families of Elliptic Curves <i>E</i><sub>p,q</sub>: <i>y</i><sup>2</sup> = <i>x</i><sup>3</sup> − <i>pqx</i> That Intersect the Same Line <i>L</i><sub>a,b</sub>: <i>y</i> = (<i>a</i>/<i>b</i>)<i>x</i> of Rational Slope</>
 );
 
-// Newest first. Sources: publisher pages (MDPI, Springer Nature, World Scientific) and arXiv.
+// Newest first. Sources: publisher pages (MDPI, Springer Nature, World Scientific, Springer) and arXiv.
 const publications = [
   {
     year: 2026, kind: 'Journal article',
@@ -26,6 +27,13 @@ const publications = [
     authors: ['Eldar Sultanow', 'Andreas Hatziiliou', 'Leonhard Faubel-Teich', 'Malik Amir'],
     venue: 'AppliedMath', details: '6 (11), 179',
     links: [{ label: 'DOI', href: 'https://doi.org/10.3390/appliedmath6110179', text: '10.3390/appliedmath6110179' }],
+  },
+  {
+    year: 2026, kind: 'Journal article',
+    title: 'Hearing the Edges: Recovering a 3D Rectangular Box from Dirichlet Eigenvalues',
+    authors: ['Eldar Sultanow', 'Andreas Hatziiliou', 'Cornelius May', 'Nane Kratzke'],
+    venue: 'Axioms', details: '15 (4), 284',
+    links: [{ label: 'DOI', href: 'https://doi.org/10.3390/axioms15040284', text: '10.3390/axioms15040284' }],
   },
   {
     year: 2026, kind: 'Journal article',
@@ -56,6 +64,13 @@ const publications = [
     links: [{ label: 'DOI', href: 'https://doi.org/10.1142/S2810939223500016', text: '10.1142/S2810939223500016' }],
   },
   {
+    year: 2023, kind: 'Journal article',
+    title: <NewformsTitle />,
+    authors: ['Malik Amir', 'Andreas Hatziiliou'],
+    venue: 'Annales mathématiques du Québec', details: '47, 389–402',
+    links: [{ label: 'DOI', href: 'https://doi.org/10.1007/s40316-021-00168-4', text: '10.1007/s40316-021-00168-4' }],
+  },
+  {
     year: 2022, kind: 'Journal article',
     title: 'Rotating Binaries',
     authors: ['Anant Gupta', 'Idriss J. Aberkane', 'Sourangshu Ghosh', 'Adrian Abold', 'Alexander Rahn', 'Eldar Sultanow'],
@@ -78,16 +93,7 @@ const byYear = publications.reduce((groups, p) => {
 const years = Object.keys(byYear).map(Number).sort((a, b) => b - a);
 
 function Authors({ names }) {
-  return (
-    <p className="pub-authors">
-      {names.map((name, i) => (
-        <span key={name}>
-          <span className={TEAM.has(name) ? 'pub-team' : undefined}>{name}</span>
-          {i < names.length - 1 ? ', ' : ''}
-        </span>
-      ))}
-    </p>
-  );
+  return <p className="pub-authors">{names.join(', ')}</p>;
 }
 
 export default function Publications() {

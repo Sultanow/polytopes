@@ -13,8 +13,7 @@
 .pub-entry-title{font-family:var(--math-display);font-weight:500;font-size:clamp(19px,1.6vw,22px);line-height:1.35;letter-spacing:-.005em;margin:0 0 10px;color:var(--math-paper)}
 .pub-entry-title i{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:400}
 .pub-entry-title sub,.pub-entry-title sup{font-size:.62em;line-height:0}
-.pub-authors{margin:0 0 6px;font-size:14.5px;line-height:1.6;color:#a9a59d}
-.pub-authors .pub-team{color:#ebe8e1}
+.pub-authors{margin:0 0 6px;font-size:14.5px;line-height:1.6;color:#cfcbc3}
 .pub-venue{margin:0 0 12px;font-size:14.5px;line-height:1.6;color:#cfcbc3}
 .pub-venue em{font-style:italic;color:#ebe8e1}
 .pub-links{display:flex;flex-wrap:wrap;gap:10px;margin:0}

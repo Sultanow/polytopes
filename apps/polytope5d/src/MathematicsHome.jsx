@@ -21,9 +21,21 @@ const atlas = 'https://polytopes.mathematics.art';
 
 
 const people = [
-  { key: 'eldar', name: 'Eldar', image: eldarTeam },
-  { key: 'malik', name: 'Malik', image: malikTeam },
-  { key: 'andreas', name: 'Andreas', image: andreasTeam },
+  {
+    key: 'eldar', name: 'Eldar Sultanow', image: eldarTeam,
+    affiliation: 'Capgemini · University of Potsdam',
+    bio: 'Eldar is an enterprise architect at Capgemini and research-affiliated with the University of Potsdam, where he received his doctorate. His mathematical work covers inverse spectral problems, Collatz-type dynamics and large-scale computational experiments.',
+  },
+  {
+    key: 'malik', name: 'Malik Amir', image: malikTeam,
+    affiliation: 'Université de Montréal',
+    bio: 'Malik studied mathematics at McGill and EPFL, where his master’s thesis examined machine learning of ideal class groups and Tate–⁠Shafarevich groups. His research connects modular forms, elliptic curves and L-functions with machine learning; he is currently completing his medical degree in Montréal.',
+  },
+  {
+    key: 'andreas', name: 'Andreas Hatziiliou', image: andreasTeam,
+    affiliation: 'Savoir-faire Linux',
+    bio: 'Andreas holds an M.Sc. in Mathematics from the University of British Columbia, where he studied elliptic curves of prime conductor in connection with the Birch–⁠Swinnerton-Dyer conjecture. He works on number theory and spectral geometry alongside his job as an embedded systems engineer.',
+  },
 ];
 
 // Hero cut-outs are pre-normalised (same face scale, eyes on one line, face centred),
@@ -152,10 +164,14 @@ export default function MathematicsHome() {
         <section id="team" className="math-section math-container" aria-labelledby="math-team-title">
           <div className="math-section-heading"><p className="math-overline">THE PEOPLE</p><h2 id="math-team-title">Curiosity is collaborative.</h2><p>Three collaborators, a shared fascination for computational mathematics.</p></div>
           <div className="math-team-grid">
-            {people.map(({ key, name, image }) => (
+            {people.map(({ key, name, image, affiliation, bio }) => (
               <figure className="math-person" key={key}>
                 <div className="math-portrait"><img src={image} alt={`Portrait of ${name}`} width="520" height="520" loading="lazy" decoding="async" /></div>
-                <figcaption><strong>{name}</strong></figcaption>
+                <figcaption>
+                  <strong>{name}</strong>
+                  <span className="math-person-affiliation">{affiliation}</span>
+                  <p className="math-person-bio">{bio}</p>
+                </figcaption>
               </figure>
             ))}
           </div>
