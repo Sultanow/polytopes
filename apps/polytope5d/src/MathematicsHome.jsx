@@ -1,5 +1,6 @@
 import SiteHeader from './SiteHeader.jsx';
-import HomeFooter from './HomeFooter.jsx';
+import SiteFooter from './SiteFooter.jsx';
+import { projects } from './projects.js';
 import { homeNavLinks } from './homeNav.js';
 import './mathematics-home.css';
 
@@ -11,13 +12,9 @@ import andreasHero from './assets/home/andreas-hero.webp';
 import eldarTeam from './assets/home/eldar-team.webp';
 import malikTeam from './assets/home/malik-team.webp';
 import andreasTeam from './assets/home/andreas-team.webp';
-import cardPolytope from './assets/home/card-polytope.svg';
-import cardSurface from './assets/home/card-surface.svg';
-import cardCompute from './assets/home/card-compute.svg';
 import heroIcosahedron from './assets/home/hero-icosahedron.svg';
 import heroMesh from './assets/home/hero-mesh.svg';
 
-const atlas = 'https://polytopes.mathematics.art';
 
 
 const people = [
@@ -44,27 +41,6 @@ const heroPeople = [
   { key: 'eldar', name: 'Eldar', image: eldarHero, slot: 'left' },
   { key: 'malik', name: 'Malik', image: malikHero, slot: 'center' },
   { key: 'andreas', name: 'Andreas', image: andreasHero, slot: 'right' },
-];
-
-const projects = [
-  {
-    title: 'Polytopes',
-    text: 'Construct, explore, and visualize polytopes and related structures.',
-    href: atlas,
-    visual: cardPolytope,
-  },
-  {
-    title: 'Computational Geometry',
-    text: 'Algorithms, structures, and tools for high-dimensional geometry.',
-    href: '#about',
-    visual: cardSurface,
-  },
-  {
-    title: 'Collaborative Compute',
-    text: 'Shared computational resources for large-scale mathematical experiments.',
-    href: '#about',
-    visual: cardCompute,
-  },
 ];
 
 function HeroOrbits() {
@@ -146,18 +122,24 @@ export default function MathematicsHome() {
 
         <section id="projects" className="math-section math-section--projects math-container" aria-label="Projects">
           <div className="math-project-grid math-project-grid--triple">
-            {projects.map(({ title, text, href, visual }) => (
-              <a className="math-project-card" href={href} key={title}>
-                <div className="math-card-visual" aria-hidden="true">
-                  <img src={visual} alt="" width="240" height="200" loading="lazy" decoding="async" />
-                </div>
-                <div className="math-card-copy">
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                  <span className="math-card-arrow" aria-hidden="true">→</span>
-                </div>
-              </a>
-            ))}
+            {projects.map(({ key, title, text, url, status, visual }) => {
+              const live = status === 'live';
+              const Card = live ? 'a' : 'div';
+              return (
+                <Card className={`math-project-card${live ? '' : ' is-planned'}`} key={key} {...(live ? { href: url } : {})}>
+                  <div className="math-card-visual" aria-hidden="true">
+                    <img src={visual} alt="" loading="lazy" decoding="async" />
+                  </div>
+                  <div className="math-card-copy">
+                    <h3>{title}</h3>
+                    <p>{text}</p>
+                    {live
+                      ? <span className="math-card-arrow" aria-hidden="true">→</span>
+                      : <span className="math-card-status">In preparation</span>}
+                  </div>
+                </Card>
+              );
+            })}
           </div>
         </section>
 
@@ -181,12 +163,12 @@ export default function MathematicsHome() {
           <div className="math-container math-about-inner">
             <p className="math-overline">ABOUT</p>
             <h2>Data and software<br/><em>behind our publications.</em></h2>
-            <div><p>This site makes the datasets, visualisations and computations from our papers accessible: searchable classifications, geometric visualisations and reproducible experiments.</p><p className="math-about-links"><a href={atlas}>Open the Polytope Atlas <span aria-hidden="true">↗</span></a><a href="/publications">View publications <span aria-hidden="true">→</span></a></p></div>
+            <div><p>This site makes the datasets, visualisations and computations from our papers accessible: searchable classifications, geometric visualisations and reproducible experiments.</p></div>
           </div>
         </section>
       </main>
 
-      <HomeFooter />
+      <SiteFooter />
     </div>
   );
 }

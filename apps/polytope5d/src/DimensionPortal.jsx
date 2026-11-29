@@ -8,10 +8,10 @@ import MathematicsHome from './MathematicsHome.jsx';
 import Impressum from './Impressum.jsx';
 import Publications from './Publications.jsx';
 import SiteHeader from './SiteHeader.jsx';
+import SiteFooter from './SiteFooter.jsx';
 import './portal.css';
 
 const root = 'https://polytopes.mathematics.art';
-const paper = 'https://www.mdpi.com/2673-9909/6/11/194';
 const hugFace = 'https://huggingface.co/datasets/calabi-yau-data/polytopes-4d';
 const sage = 'https://github.com/sagemath/data-polytopes';
 const dimensions = [
@@ -32,7 +32,6 @@ const atlasLinks = ['2d','3d','4d','5d','compute'].map(p => ({ key:`/${p}`, labe
 function Nav({active}) {
   return <SiteHeader links={atlasLinks} active={active} section={{label:'polytopes', href:root+'/'}} navLabel="Polytope dimensions" />;
 }
-function Footer(){return <footer className="portal-footer"><span>© {new Date().getFullYear()} mathematics.art</span><a href="https://mathematics.art/">← Mathematics.art</a><a href={paper} rel="noreferrer" target="_blank">5D research paper ↗</a><a href="https://github.com/Sultanow/polytopes" rel="noreferrer" target="_blank">GitHub ↗</a><a href="https://mathematics.art/legal-notice">Legal Notice</a></footer>;}
 function Home() {
   return <main className="portal-content">
     <div className="portal-overline">AN INTERACTIVE ATLAS OF REFLEXIVE LATTICE POLYTOPES</div>
@@ -44,7 +43,7 @@ function Home() {
       <span className="portal-dimension-count">{d.count}</span>
       <h3>{d.heading}</h3><p>{d.text}</p><span className="portal-status">{d.status}</span>
     </a>)}</div>
-    <section className="portal-home-feature"><span className="portal-small-label">APPROACH</span><h2>Polytopes in context:<br/><span>families, inclusion and duality.</span></h2><p>Each polytope is shown together with its verified inclusion relations and its polar dual, so that a classification can be studied as a connected structure rather than as a list of separate records.</p><a href={`${root}/2d`}>Start with the 16 reflexive polygons ↗</a></section>
+    <section className="portal-home-feature"><span className="portal-small-label">APPROACH</span><h2>Polytopes in context:<br/><span>families, inclusion and duality.</span></h2><p>Each polytope is shown together with its verified inclusion relations and its polar dual, so that a classification can be studied as a connected structure rather than as a list of separate records.</p></section>
   </main>;
 }
 function ThirdFourth({dimension}) {
@@ -81,5 +80,5 @@ export default function DimensionPortal(){
   if (legalNotice) return <Impressum/>;
   if (mathematicsHome) return <MathematicsHome/>;
   if (legacy()) return <FiveDApp/>; // Existing deployed hostname keeps its exact behavior.
-  return <div className="portal-root"><Nav active={path}/>{path==='/5d'?<FiveDApp embedded/>:path==='/2d'?<Dimension2DExplorer/>:path==='/3d'?<Dimension3DExplorer/>:path==='/4d'?<Dimension4DLiveExplorer/>:path==='/compute'?<Compute/>:path==='/'?<Home/>:<main className="portal-content"><h1>Page not found</h1><p><a href={root}>Return to the atlas</a></p></main>}<Footer/></div>;
+  return <div className="portal-root"><Nav active={path}/>{path==='/5d'?<FiveDApp embedded/>:path==='/2d'?<Dimension2DExplorer/>:path==='/3d'?<Dimension3DExplorer/>:path==='/4d'?<Dimension4DLiveExplorer/>:path==='/compute'?<Compute/>:path==='/'?<Home/>:<main className="portal-content"><h1>Page not found</h1><p><a href={root}>Return to the atlas</a></p></main>}<SiteFooter/></div>;
 }

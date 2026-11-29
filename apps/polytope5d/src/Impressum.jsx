@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import SiteHeader from './SiteHeader.jsx';
-import HomeFooter from './HomeFooter.jsx';
+import SiteFooter from './SiteFooter.jsx';
 import { homeNavLinks } from './homeNav.js';
 import './mathematics-home.css';
 import './impressum.css';
@@ -103,11 +103,11 @@ export default function Impressum() {
           </div>
           <div>
             <h3>Copyright</h3>
-            <p>Texts, graphics, visualisations and portraits on this website are protected by copyright. Any use beyond the limits of copyright law requires prior consent. The source code is available on <a href="https://github.com/Sultanow/polytopes" target="_blank" rel="noreferrer">GitHub</a>.</p>
+            <p>Texts, graphics, visualisations and portraits on this website are protected by copyright. Any use beyond the limits of copyright law requires prior consent. The source code of this site is publicly available on GitHub.</p>
           </div>
         </section>
       </main>
-      <HomeFooter />
+      <SiteFooter />
     </div>
   );
 }

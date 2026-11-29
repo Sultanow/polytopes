@@ -43,8 +43,8 @@ def glow_filter(fid, sd):
 # values measured once with getBBox() in Chrome
 CROP = {
     'card-polytope.svg': (33.0, 12.3, 174.0, 185.7),
-    'card-surface.svg': (7.0, 38.4, 231.2, 165.1),
-    'card-compute.svg': (21.0, 15.2, 198.0, 192.8),
+    'card-spectral.svg': (10.2, 53.6, 213.6, 143.4),
+    'card-collatz.svg': (53.0, 8.0, 204.0, 198.0),
 }
 
 
@@ -168,114 +168,113 @@ def card_polytope():
 
 
 # ------------------------------------------- card 2: saddle (computational geometry)
-def card_surface():
+def card_spectral():
+    """Dirichlet eigenmode u = sin(2πx/a)·sin(πy/b) of a rectangular membrane; nodal line glows."""
     W, H = 240, 200
-    N = 16
-    u = np.linspace(-1, 1, N + 1)
-    X, Y = np.meshgrid(u, u)
-    Z = 0.62 * (X ** 2 - Y ** 2)
-    P0 = np.stack([X.ravel(), Z.ravel(), Y.ravel()], 1)        # y is up
-    R = rot(0.50, 0.62, 0.0)
+    NX, NY = 20, 14
+    a, b = 2.6, 1.7
+    xs = np.linspace(-a / 2, a / 2, NX + 1)
+    ys = np.linspace(-b / 2, b / 2, NY + 1)
+    X, Y = np.meshgrid(xs, ys, indexing='ij')
+    Z = 0.62 * np.sin(2 * np.pi * (X / a + .5)) * np.sin(np.pi * (Y / b + .5))
+    P0 = np.stack([X.ravel(), Z.ravel(), Y.ravel()], 1)
+    R = rot(0.78, 0.55, 0.0)
     P = P0 @ R.T
-    S = project(P, W / 2, H / 2 + 4, 82, dist=5.5).reshape(N + 1, N + 1, 2)
-    Pz = P[:, 2].reshape(N + 1, N + 1)
-    Pg = P.reshape(N + 1, N + 1, 3)
+    S = project(P, W / 2, H / 2 + 6, 70, dist=5.5).reshape(NX + 1, NY + 1, 2)
+    Pz = P[:, 2].reshape(NX + 1, NY + 1)
+    Pg = P.reshape(NX + 1, NY + 1, 3)
     light = np.array([-0.3, 0.8, 0.5]); light /= np.linalg.norm(light)
     zmin, zmax = Pz.min(), Pz.max()
-    body = ['<defs>', glow_filter('g', 1.8), glow_filter('g2', 3.2),
+    body = ['<defs>', glow_filter('g', 1.6), glow_filter('g2', 3.0),
             '<radialGradient id="floor" cx="50%" cy="50%" r="50%">'
             '<stop offset="0" stop-color="#33d7f0" stop-opacity=".26"/>'
             '<stop offset="1" stop-color="#33d7f0" stop-opacity="0"/></radialGradient>',
             '</defs>',
-            f'<ellipse cx="{W/2}" cy="{H-20}" rx="88" ry="12" fill="url(#floor)"/>']
+            f'<ellipse cx="{W/2}" cy="{H-22}" rx="92" ry="12" fill="url(#floor)"/>']
     quads = []
-    for i in range(N):
-        for j in range(N):
+    for i in range(NX):
+        for j in range(NY):
             c = [Pg[i, j], Pg[i, j + 1], Pg[i + 1, j + 1], Pg[i + 1, j]]
             n = np.cross(c[1] - c[0], c[3] - c[0]); n /= np.linalg.norm(n)
             if n[2] < 0:
                 n = -n
             lam = max(0.0, float(np.dot(n, light)))
             depth = (np.mean([q[2] for q in c]) - zmin) / (zmax - zmin)
-            op = (0.02 + 0.17 * lam ** 2) * (0.35 + 0.65 * depth)
-            pts = ' '.join(f'{f(S[a,b,0])},{f(S[a,b,1])}' for a, b in ((i, j), (i, j + 1), (i + 1, j + 1), (i + 1, j)))
+            op = (0.02 + 0.16 * lam ** 2) * (0.35 + 0.65 * depth)
+            pts = ' '.join(f'{f(S[p_,q_,0])},{f(S[p_,q_,1])}' for p_, q_ in ((i, j), (i, j + 1), (i + 1, j + 1), (i + 1, j)))
             quads.append((np.mean([q[2] for q in c]), f'<polygon points="{pts}" fill="{ICE}" fill-opacity="{op:.3f}"/>'))
     quads.sort(key=lambda q: q[0])
     body.extend(q[1] for q in quads)
-    # grid lines, opacity by depth
     lines = []
-    for i in range(N + 1):
-        for direction in (0, 1):
-            pts = S[i, :, :] if direction == 0 else S[:, i, :]
-            zs = Pz[i, :] if direction == 0 else Pz[:, i]
-            for k in range(N):
-                d = ((zs[k] + zs[k + 1]) / 2 - zmin) / (zmax - zmin)
-                op = 0.16 + 0.62 * d
-                lines.append(f'<path d="M{f(pts[k,0])} {f(pts[k,1])}L{f(pts[k+1,0])} {f(pts[k+1,1])}" '
-                             f'stroke-opacity="{op:.2f}"/>')
+    for i in range(NX + 1):
+        for k in range(NY):
+            d = ((Pz[i, k] + Pz[i, k + 1]) / 2 - zmin) / (zmax - zmin)
+            lines.append(f'<path d="M{f(S[i,k,0])} {f(S[i,k,1])}L{f(S[i,k+1,0])} {f(S[i,k+1,1])}" stroke-opacity="{0.14 + 0.6 * d:.2f}"/>')
+    for j in range(NY + 1):
+        for k in range(NX):
+            d = ((Pz[k, j] + Pz[k + 1, j]) / 2 - zmin) / (zmax - zmin)
+            lines.append(f'<path d="M{f(S[k,j,0])} {f(S[k,j,1])}L{f(S[k+1,j,0])} {f(S[k+1,j,1])}" stroke-opacity="{0.14 + 0.6 * d:.2f}"/>')
     body.append(f'<g stroke="{ICE}" stroke-width=".7" filter="url(#g)">{"".join(lines)}</g>')
-    # bright front boundary curve (the "glowing" edge)
-    edge = S[:, N, :] if Pz[:, N].mean() > Pz[:, 0].mean() else S[:, 0, :]
-    d = 'M' + 'L'.join(f'{f(x)} {f(y)}' for x, y in edge)
-    body.append(f'<path d="{d}" stroke="{WHITE}" stroke-width="1.6" filter="url(#g2)" stroke-linecap="round"/>')
-    edge2 = S[N, :, :] if Pz[N, :].mean() > Pz[0, :].mean() else S[0, :, :]
-    d2 = 'M' + 'L'.join(f'{f(x)} {f(y)}' for x, y in edge2)
-    body.append(f'<path d="{d2}" stroke="{CYAN}" stroke-width="1.1" stroke-opacity=".85" filter="url(#g)"/>')
-    write('card-surface.svg', W, H, ''.join(body))
+    # clamped boundary (Dirichlet condition) and the nodal line x = 0
+    rim = [S[i, 0] for i in range(NX + 1)] + [S[NX, j] for j in range(NY + 1)] + \
+          [S[i, NY] for i in range(NX, -1, -1)] + [S[0, j] for j in range(NY, -1, -1)]
+    body.append(f'<path d="M{"L".join(f"{f(x)} {f(y)}" for x, y in rim)}Z" stroke="{CYAN}" stroke-width="1.1" stroke-opacity=".8" filter="url(#g)"/>')
+    mid = NX // 2
+    body.append(f'<path d="M{"L".join(f"{f(x)} {f(y)}" for x, y in S[mid, :, :])}" stroke="{WHITE}" stroke-width="1.6" filter="url(#g2)" stroke-linecap="round"/>')
+    write('card-spectral.svg', W, H, ''.join(body))
 
 
-# ------------------------------------------- card 3: cube cluster (compute)
-def card_compute():
+def card_collatz():
+    """'Collatz coral': each number is reached from 1 along its reversed trajectory,
+    turning one way on even and the other way on odd values."""
     W, H = 240, 200
-    cubes = [(0, 0, 0), (1, 0, 0), (2, 0, 0), (0, 1, 0), (1, 1, 0), (0, 2, 0),
-             (0, 0, 1), (1, 0, 1), (0, 1, 1), (0, 0, 2)]
-    s = 0.84  # cube edge (gap = 1 - s)
-    c30, s30 = math.cos(math.pi / 6), 0.5
-    unit = 34
+    LIMIT, EVEN, ODD, STEP = 1000, 0.15, -0.28, 1.0
+    nxt = lambda v: v // 2 if v % 2 == 0 else 3 * v + 1
+    pos, head, depth = {1: (0.0, 0.0)}, {1: math.pi / 2}, {1: 0}
 
-    def iso(x, y, z):
-        return (W / 2 + (x - y) * c30 * unit, 116 + (x + y) * s30 * unit - z * unit)
+    def place(v):
+        chain = []
+        while v not in pos:
+            chain.append(v); v = nxt(v)
+        for w in reversed(chain):
+            p = nxt(w)
+            hd = head[p] + (EVEN if w % 2 == 0 else ODD)
+            head[w] = hd
+            pos[w] = (pos[p][0] + STEP * math.cos(hd), pos[p][1] + STEP * math.sin(hd))
+            depth[w] = depth[p] + 1
 
-    body = ['<defs>', glow_filter('g', 1.4),
+    for n in range(2, LIMIT + 1):
+        place(n)
+    pts = np.array(list(pos.values()))
+    xmin, ymin = pts.min(0); xmax, ymax = pts.max(0)
+    sc = min((W - 30) / (xmax - xmin), (H - 30) / (ymax - ymin))
+    ox = W / 2 - sc * (xmin + xmax) / 2
+    oy = H / 2 + sc * (ymin + ymax) / 2
+    tr = lambda q: (ox + sc * q[0], oy - sc * q[1])
+    dmax = max(depth.values())
+    layers = {}
+    for v in pos:
+        if v == 1:
+            continue
+        a, b = tr(pos[nxt(v)]), tr(pos[v])
+        band = min(4, int(4 * depth[v] / dmax))
+        layers.setdefault(band, []).append(f'M{f(a[0])} {f(a[1])}L{f(b[0])} {f(b[1])}')
+    body = ['<defs>', glow_filter('g', 1.3),
             '<radialGradient id="floor" cx="50%" cy="50%" r="50%">'
-            '<stop offset="0" stop-color="#33d7f0" stop-opacity=".3"/>'
+            '<stop offset="0" stop-color="#33d7f0" stop-opacity=".22"/>'
             '<stop offset="1" stop-color="#33d7f0" stop-opacity="0"/></radialGradient>',
-            f'<linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{WHITE}" stop-opacity=".46"/>'
-            f'<stop offset="1" stop-color="{ICE}" stop-opacity=".18"/></linearGradient>',
-            f'<linearGradient id="left" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{ICE}" stop-opacity=".26"/>'
-            f'<stop offset="1" stop-color="{CYAN}" stop-opacity=".06"/></linearGradient>',
-            f'<linearGradient id="right" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{CYAN}" stop-opacity=".16"/>'
-            f'<stop offset="1" stop-color="{CYAN}" stop-opacity=".02"/></linearGradient>',
             '</defs>']
-    # shift so the cluster is centred: x-y spans [-3,3] -> fine; z up to 3
-    gx, gy = iso(1.5, 1.5, 0)
-    body.append(f'<ellipse cx="{f(gx)}" cy="{f(gy+14)}" rx="92" ry="20" fill="url(#floor)"/>')
-    for (x, y, z) in sorted(cubes, key=lambda c: (c[0] + c[1] + c[2], c[2])):
-        x0, y0, z0 = x + (1 - s) / 2, y + (1 - s) / 2, z
-        # visible faces for viewer at (+x,+y,+z): top (z+s), front-left (y+s plane), front-right (x+s plane)
-        top = [iso(x0, y0, z0 + s), iso(x0 + s, y0, z0 + s), iso(x0 + s, y0 + s, z0 + s), iso(x0, y0 + s, z0 + s)]
-        left = [iso(x0, y0 + s, z0 + s), iso(x0 + s, y0 + s, z0 + s), iso(x0 + s, y0 + s, z0), iso(x0, y0 + s, z0)]
-        right = [iso(x0 + s, y0, z0 + s), iso(x0 + s, y0 + s, z0 + s), iso(x0 + s, y0 + s, z0), iso(x0 + s, y0, z0)]
-        for pts, fill in ((left, 'url(#left)'), (right, 'url(#right)'), (top, 'url(#top)')):
-            body.append(f'<polygon points="{" ".join(f"{f(a)},{f(b)}" for a, b in pts)}" fill="#141c1f" fill-opacity=".55"/>')
-            body.append(f'<polygon points="{" ".join(f"{f(a)},{f(b)}" for a, b in pts)}" fill="{fill}"/>')
-        # hidden back edges, faint
-        hb = [iso(x0, y0, z0), iso(x0 + s, y0, z0), iso(x0, y0 + s, z0), iso(x0, y0, z0 + s)]
-        body.append(f'<path d="M{f(hb[0][0])} {f(hb[0][1])}L{f(hb[1][0])} {f(hb[1][1])}M{f(hb[0][0])} {f(hb[0][1])}'
-                    f'L{f(hb[2][0])} {f(hb[2][1])}M{f(hb[0][0])} {f(hb[0][1])}L{f(hb[3][0])} {f(hb[3][1])}" '
-                    f'stroke="{CYAN}" stroke-opacity=".22" stroke-width=".6"/>')
-        outline = [top[0], top[1], right[3], right[2], left[3], top[3], top[0]]
-        inner = [top[2], right[2]]
-        d = 'M' + 'L'.join(f'{f(a)} {f(b)}' for a, b in outline)
-        d += f'M{f(top[1][0])} {f(top[1][1])}L{f(top[2][0])} {f(top[2][1])}L{f(top[3][0])} {f(top[3][1])}'
-        d += f'M{f(inner[0][0])} {f(inner[0][1])}L{f(inner[1][0])} {f(inner[1][1])}'
-        body.append(f'<path d="{d}" stroke="{ICE}" stroke-width=".95" stroke-linejoin="round" filter="url(#g)"/>')
-        tx, ty = top[2]
-        body.append(f'<circle cx="{f(tx)}" cy="{f(ty)}" r="1.3" fill="{WHITE}"/>')
-    write('card-compute.svg', W, H, ''.join(body))
+    root = tr(pos[1])
+    body.append(f'<ellipse cx="{f(root[0])}" cy="{f(root[1]+4)}" rx="70" ry="10" fill="url(#floor)"/>')
+    for band in sorted(layers):
+        op = 0.82 - 0.14 * band
+        width = 0.95 - 0.12 * band
+        col = ICE
+        body.append(f'<path d="{"".join(layers[band])}" stroke="{col}" stroke-opacity="{op:.2f}" stroke-width="{width:.2f}" stroke-linecap="round" filter="url(#g)"/>')
+    body.append(f'<circle cx="{f(root[0])}" cy="{f(root[1])}" r="2.2" fill="{WHITE}" filter="url(#g)"/>')
+    write('card-collatz.svg', W, H, ''.join(body))
 
 
-# ------------------------------------------- hero: wireframe icosahedron
 def hero_icosahedron():
     W = H = 520
     V, F = icosahedron()
@@ -360,7 +359,7 @@ def hero_mesh():
 
 
 card_polytope()
-card_surface()
-card_compute()
+card_spectral()
+card_collatz()
 hero_icosahedron()
 hero_mesh()

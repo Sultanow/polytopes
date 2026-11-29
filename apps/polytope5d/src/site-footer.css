@@ -1,0 +1,11 @@
+/* Shared footer: same frame as the header (full-width line, 1274px content measure). */
+.ma-footer{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:30px max(48px,calc((100% - 1274px) / 2)) 45px;border-top:1px solid rgba(255,255,255,.24);background:#1a1a1a;color:#e1ded7;font-family:'Segoe UI',system-ui,sans-serif;font-size:11px;letter-spacing:.5px}
+.ma-footer *{box-sizing:border-box}
+.ma-footer a{color:inherit;text-decoration:none;transition:color .2s}
+.ma-footer a:hover{color:#9ff3ff}
+.ma-footer a:focus-visible{outline:2px solid #fff;outline-offset:5px}
+.ma-footer-links{display:flex;gap:26px}
+@media(max-width:700px){
+  .ma-footer{flex-wrap:wrap;padding-inline:19px}
+}
+@media(prefers-reduced-motion:reduce){.ma-footer a{transition:none}}

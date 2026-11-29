@@ -1,5 +1,5 @@
 import SiteHeader from './SiteHeader.jsx';
-import HomeFooter from './HomeFooter.jsx';
+import SiteFooter from './SiteFooter.jsx';
 import { homeNavLinks } from './homeNav.js';
 import './mathematics-home.css';
 import './publications.css';
@@ -130,7 +130,7 @@ export default function Publications() {
           ))}
         </section>
       </main>
-      <HomeFooter />
+      <SiteFooter />
     </div>
   );
 }
