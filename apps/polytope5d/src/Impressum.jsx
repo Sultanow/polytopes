@@ -1,18 +1,13 @@
 import { useEffect } from 'react';
 import SiteHeader from './SiteHeader.jsx';
 import HomeFooter from './HomeFooter.jsx';
+import { homeNavLinks } from './homeNav.js';
 import './mathematics-home.css';
 import './impressum.css';
 import eldarTeam from './assets/home/eldar-team.webp';
 import malikTeam from './assets/home/malik-team.webp';
 import andreasTeam from './assets/home/andreas-team.webp';
 
-const atlas = 'https://polytopes.mathematics.art';
-const navLinks = [
-  { key: 'polytopes', label: 'Polytopes', href: atlas },
-  { key: 'projects', label: 'Projects', href: '/#projects' },
-  { key: 'about', label: 'About', href: '/#about' },
-];
 
 const collaborators = [
   { key: 'malik', name: 'Malik Amir', place: 'Longueuil, Quebec', country: 'Canada', image: malikTeam },
@@ -54,7 +49,7 @@ export default function Impressum() {
   useNoIndex();
   return (
     <div className="math-root imp-root">
-      <SiteHeader links={navLinks} />
+      <SiteHeader links={homeNavLinks} />
       <main>
         <section className="imp-hero math-container" aria-labelledby="imp-title">
           <Orbits />

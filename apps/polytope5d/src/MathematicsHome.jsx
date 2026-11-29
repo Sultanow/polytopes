@@ -1,5 +1,6 @@
 import SiteHeader from './SiteHeader.jsx';
 import HomeFooter from './HomeFooter.jsx';
+import { homeNavLinks } from './homeNav.js';
 import './mathematics-home.css';
 
 // Imported (not in public/) so Vite emits them under /assets/ with hashed names:
@@ -18,11 +19,6 @@ import heroMesh from './assets/home/hero-mesh.svg';
 
 const atlas = 'https://polytopes.mathematics.art';
 
-const navLinks = [
-  { key: 'polytopes', label: 'Polytopes', href: atlas },
-  { key: 'projects', label: 'Projects', href: '/#projects' },
-  { key: 'about', label: 'About', href: '/#about' },
-];
 
 const people = [
   { key: 'eldar', name: 'Eldar', image: eldarTeam },
@@ -108,7 +104,7 @@ function HeroOrbits() {
 export default function MathematicsHome() {
   return (
     <div className="math-root">
-      <SiteHeader links={navLinks} />
+      <SiteHeader links={homeNavLinks} />
 
       <main>
         <section className="math-hero" aria-labelledby="math-title">
@@ -167,9 +163,9 @@ export default function MathematicsHome() {
 
         <section id="about" className="math-about">
           <div className="math-container math-about-inner">
-            <p className="math-overline">03 / WHY THIS EXISTS</p>
-            <h2>Not just formulas.<br/><em>Something you can explore.</em></h2>
-            <div><p>We build interactive windows into mathematical structures: searchable datasets, geometric visualisations, and computational experiments that invite closer investigation.</p><a href={atlas}>Discover the Polytope Atlas <span aria-hidden="true">↗</span></a></div>
+            <p className="math-overline">ABOUT</p>
+            <h2>Data and software<br/><em>behind our publications.</em></h2>
+            <div><p>This site makes the datasets, visualisations and computations from our papers accessible: searchable classifications, geometric visualisations and reproducible experiments.</p><p className="math-about-links"><a href={atlas}>Open the Polytope Atlas <span aria-hidden="true">↗</span></a><a href="/publications">View publications <span aria-hidden="true">→</span></a></p></div>
           </div>
         </section>
       </main>

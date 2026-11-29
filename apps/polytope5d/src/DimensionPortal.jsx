@@ -6,6 +6,7 @@ import Dimension2DExplorer from './Dimension2DExplorer.jsx';
 import NDPreview from './NDPreview.jsx';
 import MathematicsHome from './MathematicsHome.jsx';
 import Impressum from './Impressum.jsx';
+import Publications from './Publications.jsx';
 import SiteHeader from './SiteHeader.jsx';
 import './portal.css';
 
@@ -43,7 +44,7 @@ function Home() {
       <span className="portal-dimension-count">{d.count}</span>
       <h3>{d.heading}</h3><p>{d.text}</p><span className="portal-status">{d.status}</span>
     </a>)}</div>
-    <section className="portal-home-feature"><span className="portal-small-label">CENTRAL IDEA</span><h2>Not just individual shapes.<br/><span>Families, inclusion and duality.</span></h2><p>Rather than treating polytopes as disconnected records, trace verified inclusion relations, explore their polar duals, and browse the combinatorial structure of entire classifications.</p><a href={`${root}/2d`}>Start with 16 polygons ↗</a></section>
+    <section className="portal-home-feature"><span className="portal-small-label">APPROACH</span><h2>Polytopes in context:<br/><span>families, inclusion and duality.</span></h2><p>Each polytope is shown together with its verified inclusion relations and its polar dual, so that a classification can be studied as a connected structure rather than as a list of separate records.</p><a href={`${root}/2d`}>Start with the 16 reflexive polygons ↗</a></section>
   </main>;
 }
 function ThirdFourth({dimension}) {
@@ -70,11 +71,13 @@ export default function DimensionPortal(){
   const homePath = window.location.pathname.replace(/\/+$/,'') || '/';
   const mathematicsHome = onHomeHost && homePath === '/';
   const legalNotice = onHomeHost && homePath === '/legal-notice';
-  const path = legalNotice ? '/legal-notice' : mathematicsHome ? '/mathematics' : legacy() ? '/5d' : route();
+  const publications = onHomeHost && homePath === '/publications';
+  const path = publications ? '/publications' : legalNotice ? '/legal-notice' : mathematicsHome ? '/mathematics' : legacy() ? '/5d' : route();
   useEffect(()=>{
-    document.title=path==='/legal-notice'?'Legal Notice | mathematics.art':path==='/mathematics'?'Mathematics.art | Interactive mathematical research':path==='/5d'?'Polytope5D | Polytopes mathematics.art':path==='/'?'Polytopes | mathematics.art':`${path.slice(1).toUpperCase()} | Polytopes mathematics.art`;
+    document.title=path==='/publications'?'Publications | mathematics.art':path==='/legal-notice'?'Legal Notice | mathematics.art':path==='/mathematics'?'Mathematics.art | Interactive mathematical research':path==='/5d'?'Polytope5D | Polytopes mathematics.art':path==='/'?'Polytopes | mathematics.art':`${path.slice(1).toUpperCase()} | Polytopes mathematics.art`;
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#1a1a1a');
   },[path,mathematicsHome]);
+  if (publications) return <Publications/>;
   if (legalNotice) return <Impressum/>;
   if (mathematicsHome) return <MathematicsHome/>;
   if (legacy()) return <FiveDApp/>; // Existing deployed hostname keeps its exact behavior.
