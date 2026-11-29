@@ -12,7 +12,7 @@
 .math-hero-inner{--stage-w:min(52%,760px);--pad-l:clamp(180px,19.5vw,290px);position:relative;z-index:1;width:min(1440px,100%);margin-inline:auto;min-height:calc(min(52vw,749px) * .68);display:flex;align-items:flex-start}
 .math-hero-ico{position:absolute;z-index:0;left:calc(var(--ico) * -.24);top:clamp(150px,15.5vw,230px);--ico:clamp(250px,23vw,380px);width:var(--ico);height:auto;transform:translateY(-50%);pointer-events:none;opacity:.95}
 .math-hero-copy{position:relative;z-index:3;padding-left:var(--pad-l);padding-block:clamp(78px,7.6vw,118px) 48px;width:calc(100% - var(--stage-w) * .88)}
-.math-hero h1.math-wordtitle{font-size:clamp(46px,4.4vw,66px);letter-spacing:.02em;line-height:1.05;font-weight:300;margin:0 0 0 -.07em;color:var(--math-paper);white-space:nowrap}
+.math-hero h1.math-wordtitle{font-family:'Mathematics Art Display',var(--math-display);font-size:clamp(46px,4.4vw,66px);letter-spacing:.02em;line-height:1.05;font-weight:300;margin:0 0 0 -.07em;color:var(--math-paper);white-space:nowrap}
 .math-wordtitle-dot{color:#70dce5}
 .math-intro{font-size:clamp(17px,1.45vw,21px);line-height:1.42;color:#e9e6df;max-width:440px;margin:18px 0 0;font-weight:350}
 /* Portrait stage: fixed aspect ratio so the SVG orbits and the cut-outs share one coordinate system (1000 × 680) */
@@ -61,7 +61,7 @@
   .math-container,.math-hero-inner{width:calc(100% - 38px)}
   .math-hero-ico{display:none}
   .math-hero-copy{padding-top:40px}
-  .math-hero h1.math-wordtitle{font-size:clamp(36px,11vw,60px)}
+  .math-hero h1.math-wordtitle{font-family:'Mathematics Art Display',var(--math-display);font-size:clamp(36px,11vw,60px)}
   .math-intro{font-size:16px;margin:14px 0 0}
   .math-hero-stage{width:calc(100% + 56px);margin-top:14px}
   .math-section{padding-block:34px 64px}

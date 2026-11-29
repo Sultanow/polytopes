@@ -1,3 +1,6 @@
+/* Brand display face: Outfit Light whose lowercase "m" is the brand mark's round m
+   (scripts/generate_brand_font.py, licence: assets/fonts/OFL.txt). Used for wordmarks only. */
+@font-face{font-family:'Mathematics Art Display';src:url('./assets/fonts/mathematics-art-display-light.woff2') format('woff2');font-weight:300;font-style:normal;font-display:swap}
 /* Shared header: mathematics.art and polytopes.mathematics.art.
    The bottom line runs across the full width; the content keeps a 1274px measure. */
 .ma-header{position:relative;z-index:10;height:92px;padding:0 max(48px,calc((100% - 1274px) / 2));display:flex;align-items:stretch;justify-content:space-between;gap:24px;border-bottom:1px solid rgba(255,255,255,.24);background:#1a1a1a;color:#f5f4ef;font-family:'Segoe UI',system-ui,sans-serif}
@@ -9,7 +12,7 @@
 .ma-mark{display:block;height:38px;width:auto;overflow:visible}
 .ma-mark-dot{transition:filter .25s}.ma-logo:hover .ma-mark-dot{filter:drop-shadow(0 0 5px rgba(112,220,229,.9))}
 /* sub-site name in the wordmark cut: Outfit Light, +0.02em */
-.ma-section{font-family:'Outfit Variable','Outfit','Segoe UI',system-ui,sans-serif;font-weight:300;letter-spacing:.02em;font-size:25px;line-height:1;padding:4px 0 6px 18px;border-left:1px solid rgba(255,255,255,.24);white-space:nowrap;transition:color .2s}
+.ma-section{font-family:'Mathematics Art Display','Outfit Variable','Outfit','Segoe UI',system-ui,sans-serif;font-weight:300;letter-spacing:.02em;font-size:25px;line-height:1;padding:4px 0 6px 18px;border-left:1px solid rgba(255,255,255,.24);white-space:nowrap;transition:color .2s}
 .ma-section:hover{color:#9ff3ff}
 .ma-nav{display:flex;align-items:stretch;gap:44px;font-size:14px;font-weight:500;letter-spacing:.2px}
 .ma-nav a{position:relative;display:flex;align-items:center;white-space:nowrap;opacity:.92;transition:opacity .2s,color .2s}
